@@ -23,9 +23,28 @@ Un agente estratega, con acceso de solo lectura vía MCP y orquestado con n8n, p
 | [.kiro/specs/preverix-pmv/design.md](.kiro/specs/preverix-pmv/design.md) | C4, modelo de datos, contratos de IA y pantallas |
 | [.kiro/specs/preverix-pmv/tasks.md](.kiro/specs/preverix-pmv/tasks.md) | Tareas de implementación (insumo del Día 3) |
 | [docs/D0.pdf](docs/D0.pdf) | D0 del Día 1, versión corregida |
+| [database/schema.sql](database/schema.sql) · [database/seed.sql](database/seed.sql) | Base de evidencias con invariantes y datos semilla |
+| [docs/bitacora-dia3.md](docs/bitacora-dia3.md) | Bitácora del Día 3 |
 | [docs/validacion.md](docs/validacion.md) | Trazabilidad, correcciones a Kiro y registro de uso de IA |
 | [docs/adr/ADR-001-donde-se-cumple-inv1.md](docs/adr/ADR-001-donde-se-cumple-inv1.md) | Dónde se hace cumplir INV-1 |
 | [docs/adr/ADR-002-mcp-solo-lectura.md](docs/adr/ADR-002-mcp-solo-lectura.md) | Por qué el servidor MCP es de solo lectura |
 
+## Instalación (Día 3 · base de evidencias y aplicación)
+Requisitos: XAMPP con Apache y MySQL/MariaDB encendidos.
+
+1. Copia la carpeta del repositorio dentro de `htdocs` de XAMPP (por ejemplo `C:\xampp\htdocs\preverix`).
+2. Abre phpMyAdmin (`http://localhost/phpmyadmin`) → pestaña **Importar** → importa `database/schema.sql` (crea la base `preverix`) y luego `database/seed.sql`.
+3. Copia `app/config.example.php` como `app/config.php` y ajusta usuario y contraseña de MySQL (XAMPP trae `root` sin contraseña).
+4. Abre `http://localhost/preverix/app/` en el navegador.
+
+| Pantalla | Archivo |
+|---|---|
+| P1 · Ficha de expediente | `app/ficha.php` |
+| P2 · Directorio | `app/directorio.php` |
+| P3 · Detalle con evidencia | `app/detalle.php` |
+| P4 · Registrar o corregir afirmación | `app/afirmacion.php` |
+
+Bitácora del día: [docs/bitacora-dia3.md](docs/bitacora-dia3.md).
+
 ## Seguridad
-El repositorio no contiene claves de API. El archivo `.env` está excluido en `.gitignore`.
+El repositorio no contiene claves de API ni contraseñas. `.env` y `app/config.php` están excluidos en `.gitignore`; solo se versiona `app/config.example.php`.
